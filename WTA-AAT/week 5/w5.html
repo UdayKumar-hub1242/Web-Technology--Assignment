@@ -1,0 +1,62 @@
+<html>
+    <body bgcolor="green">
+     <h2  text align="center"> Email Registration</h2>
+     <form align="center">
+        <input type="text" id="X" placeholder="Username"><br>
+        <input type="email"  id="Y" placeholder="EMAIL"><br>
+        <input type="number" id="Z" placeholder="NUMBER"><br><br><br>
+        <input type="submit" value="submit" onclick="return validate()">
+     </form>
+     <p align="center"> M.UDAY KUMAR</p>
+     <p align="center"> 24881A1242</p>
+     <script>
+        function validate()
+        {
+        
+        var un=document.getElementById("X");
+        var mail=document.getElementById("Y");
+        var mn=document.getElementById("Z");
+        var uname=un.value;
+        var email=mail.value;
+        var mobile=mn.value;
+        var unre=/^[a-zA-Z]+[0-9a-zA-Z._]*$/;
+        var ere =/^[a-zA-Z]+([\._]?\w+)*@\w+([\._]?\w+)*(\.\w{2,3})+$/;
+        var mre =/^[6-9][0-9]{9}$/;
+        if(unre.test(uname))
+        {
+            if(ere.test(email))
+                {
+                    if(mre.test(mobile))
+                         {
+                            alert("Registered Successufuly.");
+                            return true;
+                            }
+                    else
+                    {
+                     return error(mn);
+
+                    }
+                }
+
+            else
+            {
+               return error(mail);
+            }
+        }
+        else
+        {
+          return error(un);
+        }
+    }
+  function error(ele)
+    {
+        alert("invalid");
+        ele.style.border="3px sloid red";
+        ele.value="";
+        ele.placeholder="Invalid";
+        ele.focus();
+        return false;
+    } 
+    </script>
+     </body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head bgcolor='red'>
+    <title>SBI EMI Calculator</title>
+        <style>
+        input[type=text] {
+            width: 100%;
+            border: 2px;
+            background-color: yellow;
+            padding: 15px;
+            margin: 10px;
+            font-size: 20px;
+        }
+
+        input[type=number] {
+            width: 100%;
+            border: 2px;
+            background-color:aqua;
+            padding: 15px;
+            margin: 10px;
+            font-size: 20px;
+        }
+
+        input[type=button] {
+            border: 2px;
+            background-color: rgb(128, 124, 0);
+            padding: 15px;
+            margin: 10px;
+            font-size: 20px;
+        }
+
+        h3 {
+            text-align: center;
+            color: rgb(255, 0, 166);
+        }
+    </style>
+</head>
+
+<body>
+
+    <h3>SBI EMI CALCULATOR</h3>
+
+    <form>
+        Name
+        <input type="text" placeholder="Enter your name">
+
+        Occupation
+        <input type="text" placeholder="Enter occupation">
+
+        Loan Amount
+        <input type="number" id="amount" placeholder="Enter loan amount">
+
+        Interest
+        <input type="number" id="ir" placeholder="Enter interest rate">
+
+        Tenure in Years
+        <input type="number" id="tiy" placeholder="Enter tenure in years">
+
+        <input type="button" value="Calculate EMI" onclick="calculate()">
+        <p align="right" > M.UDAY KUMAR </p>
+<p align="right"> 24881A1242</P>
+    </form>
+
+
+    <p id="result"></p>
+
+    <script>
+        function calculate() {
+            var A = Number(document.getElementById("amount").value);
+            var interest = Number(document.getElementById("ir").value);
+            var tenure = Number(document.getElementById("tiy").value);
+
+            var mir = (interest / 12) * 100;
+
+            var emi = (A * mir * Math.pow(1 + mir, tenure)) /
+                      (Math.pow(1 + mir, tenure) - 1);
+
+            document.getElementById("result").innerHTML =
+                "<h2>Your EMI  is</h2>" + emi.toFixed(2);
+        }
+    </script>
+
+</body>
+</html>
